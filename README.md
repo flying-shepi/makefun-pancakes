@@ -4,22 +4,16 @@
 
 # One-line pancake recipe for the perfect pancakes
 
-A tiny make.fun contest entry that validates and prints a 191-character pancake recipe, and can write it to `entry.txt` for judging when `MAKEFUN_OUTPUT_DIR` is set.
+> Mix 120g flour, 1tbsp sugar, 1/2tsp soda, pinch salt, 1 egg, 2tbsp brown butter, 180ml buttermilk in 10 strokes, lumpy; rest 10min; cook 170C; bubbles pop, stay open; lid steam after flip, 1min. (194/200)
+
+This make.fun entry prints the pancake recipe line and, when `MAKEFUN_OUTPUT_DIR` is set and non-empty, creates that directory and writes the same line to `entry.txt` using UTF-8 with no added newline.
+
+## Why this line works
+
+The buttermilk and baking soda provide lift and tang, brown butter adds flavor, and mixing just 10 strokes leaves the batter lumpy so the pancakes stay tender. A 10-minute rest hydrates the flour, while the 170C heat, open bubbles, and post-flip steam give clear cues for even cooking.
 
 ## Run
 
-```sh
+```bash
 python3 main.py
 ```
-
-Set `MAKEFUN_OUTPUT_DIR` to also create that directory and write the recipe to `entry.txt`:
-
-```sh
-MAKEFUN_OUTPUT_DIR=/tmp/pancakes-r2-out python3 main.py
-```
-
-## Why the line works
-
-The flour-to-buttermilk ratio, egg, and brown butter build a tender batter, while baking soda and acidic buttermilk provide lift. Limiting mixing to 10 strokes and resting for 10 minutes keeps gluten low and hydrates the flour. Cooking at 170C until open bubbles remain, then flipping once for 1 minute, gives a clean set without overbaking.
-
-> Mix 120g flour, 1tbsp sugar, 1/2tsp soda, pinch salt, 1 egg, 2tbsp brown butter, 180ml buttermilk in 10 strokes, lumpy; rest 10 min; cook at 170C; bubbles pop and stay open; flip once, 1 min. (191/200)
