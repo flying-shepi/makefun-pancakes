@@ -1,33 +1,15 @@
-"""make.fun pancakes contest entry: one concrete, cookable recipe in a single line."""
-
 import os
+from pathlib import Path
 
-MAX_CHARS = 200
+MESSAGE = "Mix 120 g flour, 1 tbsp sugar, 1/2 tsp soda, pinch salt, 1 egg, 2 tbsp melted butter, 180 ml buttermilk in 10 strokes, lumpy; rest 10 min; cook at 170 C; bubbles pop and stay open; flip once, 1 min."
 
-# Final: measured batter, named leavening, rest, whipped-white fold, heat and bubble cue.
-MESSAGE = (
-    "Whisk 120 g flour, 2 tsp baking powder, 1 tbsp sugar and 1 egg into 180 ml milk; "
-    "rest 10 min, fold in 1 whipped egg white, cook in butter on medium-low until "
-    "bubbles pop and stay open, flip 1 min."
-)
+if not (1 <= len(MESSAGE) <= 200) or "\n" in MESSAGE or "\r" in MESSAGE:
+    raise SystemExit("MESSAGE must be 1-200 characters on a single line")
 
+print(MESSAGE)
 
-def main():
-    length = len(MESSAGE)
-    if length > MAX_CHARS:
-        raise ValueError(f"MESSAGE is {length} characters; limit is {MAX_CHARS}")
-    if "\n" in MESSAGE or "\r" in MESSAGE:
-        raise ValueError("MESSAGE must stay on one line")
-
-    print(MESSAGE)
-
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "")
-    if output_dir:
-        os.makedirs(output_dir, exist_ok=True)
-        path = os.path.join(output_dir, "entry.txt")
-        with open(path, "w", encoding="utf-8", newline="") as handle:
-            handle.write(MESSAGE)
-
-
-if __name__ == "__main__":
-    main()
+output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+if output_dir:
+    directory = Path(output_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "entry.txt").write_text(MESSAGE, encoding="utf-8")

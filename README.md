@@ -2,61 +2,22 @@
 [![rank](https://make.fun/badge/u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08/flying-shepi/makefun-pancakes/rank.svg)](https://make.fun/bounty/u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08)
 [![reward](https://make.fun/badge/u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08/flying-shepi/makefun-pancakes/reward.svg)](https://make.fun/bounty/u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08?utm_source=github&utm_medium=readme&utm_campaign=u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08)
 
-# One-line recipe for the perfect pancakes
+# One-line pancake recipe
 
-One sentence, one line, one hot pan: a measured 120 g flour to 180 ml milk batter,
-rested for 10 minutes, lightened with a whipped egg white, and flipped on the bubble cue.
-
-## The final recipe
-
-> Whisk 120 g flour, 2 tsp baking powder, 1 tbsp sugar and 1 egg into 180 ml milk; rest 10 min, fold in 1 whipped egg white, cook in butter on medium-low until bubbles pop and stay open, flip 1 min.
-
-**Characters:** 196 / 200 (Unicode code points, one line).
-
-### Why it works
-
-- **Ratio:** 120 g flour to 180 ml milk gives a pourable, thick-enough batter without
-  guessing by eye.
-- **Leavening:** 2 tsp baking powder, named and measured, plus 1 tbsp sugar for browning
-  and flavour.
-- **Rest:** 10 minutes lets the flour hydrate and the baking powder begin to work.
-- **The trick:** folding in 1 whipped egg white after the rest adds air for a taller,
-  lighter pancake without extra leavening.
-- **Pan cue:** medium-low heat and butter; flip only when the bubbles pop and stay open,
-  then cook for 1 more minute.
+> Mix 120 g flour, 1 tbsp sugar, 1/2 tsp soda, pinch salt, 1 egg, 2 tbsp melted butter, 180 ml buttermilk in 10 strokes, lumpy; rest 10 min; cook at 170 C; bubbles pop and stay open; flip once, 1 min.
+>
+> 198/200 characters
 
 ## What it does
 
-`main.py` defines the final text once as `MESSAGE`, checks that it fits the 200-character
-limit and stays on one line, then prints exactly that line.
+`main.py` validates that the one-line recipe is between 1 and 200 characters with no newline, prints it, and—when `MAKEFUN_OUTPUT_DIR` is set and non-empty—writes the recipe without an added trailing newline to `entry.txt` inside that directory.
 
-If the `MAKEFUN_OUTPUT_DIR` environment variable is set and non-empty, the script also
-creates that directory and writes the message bytes to `$MAKEFUN_OUTPUT_DIR/entry.txt`
-with UTF-8 encoding and no added newline. When the variable is unset or empty, it only
-prints and writes nothing.
+## Why the line works
 
-## Run
+The compact ratios balance flour, liquid, egg, butter, sugar, and leavening for a tender pancake. Mixing in just 10 strokes keeps gluten low, the 10-minute rest hydrates the flour and activates the soda, and the 170 C pan with open bubbles signals the right time for a single flip.
+
+## How to run
 
 ```sh
-python main.py
-# with the optional output file:
-MAKEFUN_OUTPUT_DIR=./out python main.py
+python3 main.py
 ```
-
-On PowerShell:
-
-```powershell
-$env:MAKEFUN_OUTPUT_DIR = ".\out"
-python main.py
-```
-
-## Constraints
-
-- Python 3 standard library only.
-- No dependencies, no network access, and no extra stdout.
-- Plain ASCII text with straight apostrophes.
-- Entry metadata lives in `.makefun/owner.json`; the project is MIT licensed.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
